@@ -91,6 +91,13 @@ class MainPage(BasePage):
             (self.FAQ_ANSWER[0], self.FAQ_ANSWER[1].format(index=index))
         ).is_displayed()
 
+    @allure.step("Получаем текст ответа на вопрос {index}")
+    def get_answer_text(self, index):
+        element = self.wait_for_element(
+            (self.FAQ_ANSWER[0], self.FAQ_ANSWER[1].format(index=index))
+        )
+        return element.text.strip()
+
     @allure.step("Заполняем форму «Для кого самокат»")
     def fill_personal_info(self, info):
         self.wait_for_element(self.FIRST_NAME_FIELD).send_keys(info["first_name"])
