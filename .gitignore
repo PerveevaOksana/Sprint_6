@@ -1,0 +1,17 @@
+# Виртуальное окружение
+venv/
+
+# Служебные папки Python
+__pycache__/
+*.pyc
+
+# Результаты Allure
+allure_results/
+
+# Скриншоты падений тестов
+test_failure.png
+fail_*.png
+
+# Настройки IDE
+.idea/
+.vscode/
