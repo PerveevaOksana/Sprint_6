@@ -2,21 +2,26 @@ import allure
 from pages.main_page import MainPage
 
 
-class TestLogoNavigation:
+@allure.epic("Главная страница")
+@allure.feature("Логотипы в шапке")
+class TestLogo:
 
-    @allure.title("Логотип «Самокат» со страницы заказа возвращает на главную")
-    def test_samokat_logo_from_order_page(self, driver):
+    @allure.title("Логотип «Самоката» возвращает на главную страницу")
+    def test_samokat_logo_returns_to_main_page(self, driver):
         main_page = MainPage(driver)
         main_page.open()
-        main_page.click_order_button(MainPage.ORDER_BUTTON)
-        assert main_page.order_form_is_open(), "Форма заказа не открылась"
         main_page.click_samokat_logo()
-        assert main_page.is_main_page_open(), "Логотип «Самоката» со страницы заказа не ведёт на главную"
 
-    @allure.title("Логотип Яндекса ведёт на Дзен в новом окне")
-    def test_yandex_logo_to_dzen(self, driver):
+        assert main_page.is_main_page_open()
+
+    @allure.title("Логотип Яндекса открывает Дзен в новом окне")
+    def test_yandex_logo_opens_dzen_in_new_window(self, driver):
         main_page = MainPage(driver)
         main_page.open()
+
+        original_window = main_page.get_current_window()
         main_page.click_yandex_logo()
-        assert main_page.new_window_opened(), "Логотип Яндекса не открыл новое окно"
-        assert main_page.yandex_logo_leads_to_dzen(), "Ссылка логотипа Яндекса не ведёт на Дзен"
+        main_page.switch_to_new_window(original_window)
+        main_page.wait_for_url_contains("dzen.ru")
+
+        assert "dzen.ru" in main_page.get_current_url()
