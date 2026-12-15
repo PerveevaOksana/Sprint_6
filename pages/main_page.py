@@ -69,8 +69,11 @@ class MainPage(BasePage):
 
     @allure.step("Проверяем, что мы на главной странице «Самоката»")
     def is_main_page_open(self):
+        # ждём заголовок FAQ: он есть только на главной
         self.wait_for_element(self.FAQ_SECTION_TITLE)
-        return "qa-scooter.praktikum-services.ru" in self.get_current_url()
+        # и сверяем адрес: страница заказа тоже содержит домен,
+        # поэтому сравниваем URL целиком, а не по вхождению
+        return self.get_current_url().rstrip("/") == self.URL.rstrip("/")
 
     @allure.step("Нажимаем на логотип «Самоката»")
     def click_samokat_logo(self):

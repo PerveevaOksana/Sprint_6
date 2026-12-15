@@ -6,6 +6,9 @@ import data
 
 
 class OrderPage(BasePage):
+    # адрес страницы заказа
+    URL = "https://qa-scooter.praktikum-services.ru/order"
+
     # заголовок первой формы заказа
     ORDER_FORM_TITLE = (By.XPATH, "//div[text()='Для кого самокат']")
     # локаторы формы «Для кого самокат»
@@ -43,6 +46,10 @@ class OrderPage(BasePage):
     )
     # кнопка «Посмотреть статус» в окне успешного заказа
     STATUS_BUTTON = (By.XPATH, "//button[contains(., 'Посмотреть статус')]")
+
+    @allure.step("Открываем страницу заказа")
+    def open(self):
+        self.open_page(self.URL)
 
     @allure.step("Проверяем, что открылась форма «Для кого самокат»")
     def order_form_is_open(self):

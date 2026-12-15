@@ -13,3 +13,5 @@ fail_*.png
 # Настройки IDE
 .idea/
 .vscode/
+
+allure_results

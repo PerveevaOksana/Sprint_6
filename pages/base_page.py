@@ -1,5 +1,3 @@
-import time
-
 import allure
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
@@ -43,19 +41,22 @@ class BasePage:
 
     @allure.step('Ищем видимый элемент среди дублирующихся на странице')
     def find_visible_element(self, locator, timeout=10):
-        # вёрстка сервиса продублирована, а элементы появляются с задержкой:
-        # опрашиваем страницу, пока не найдётся видимая копия
-        end_time = time.monotonic() + timeout
-        while True:
-            elements = self.driver.find_elements(*locator)
+        # вёрстка сервиса продублирована, а элементы появляются с задержкой.
+        # Своё условие для WebDriverWait: опрашиваем страницу, пока
+        # не найдётся видимая копия, без ручных пауз через time.sleep
+        def get_last_visible(driver):
+            elements = driver.find_elements(*locator)
             visible = [element for element in elements if element.is_displayed()]
             if visible:
                 # если видимых несколько, берём последнюю в DOM —
                 # первая копия в этом сервисе не интерактивна
                 return visible[-1]
-            if time.monotonic() > end_time:
-                raise TimeoutException(f"Видимых элементов не нашлось: {locator}")
-            time.sleep(0.3)
+            return False
+
+        return WebDriverWait(self.driver, timeout).until(
+            get_last_visible,
+            message=f"Видимых элементов не нашлось: {locator}",
+        )
 
     @allure.step('Ждём появления нового окна и переключаемся на него')
     def switch_to_new_window(self, original_window):
