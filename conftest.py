@@ -1,15 +1,23 @@
+import allure
 import pytest
 from selenium import webdriver
-from selenium.webdriver.firefox.options import Options
+from selenium.webdriver.firefox.options import Options as FirefoxOptions
 
 
 @pytest.fixture
 def driver():
-    # настраиваем и запускаем Firefox
-    options = Options()
+    # по заданию спринта тесты выполняются в Mozilla Firefox
+    options = FirefoxOptions()
     driver = webdriver.Firefox(options=options)
+
     driver.maximize_window()
-    # отдаём драйвер тесту
+
     yield driver
-    # после теста закрываем браузер
+
+    # снимок экрана в конце каждого теста — в отчёт Allure
+    allure.attach(
+        driver.get_screenshot_as_png(),
+        name="screenshot",
+        attachment_type=allure.attachment_type.PNG,
+    )
     driver.quit()
